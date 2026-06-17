@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>16.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{8C8E2F1A-4B3D-4E5A-9C6F-1A2B3C4D5E6F}</ProjectGuid>
+    <RootNamespace>AdvancedPacketAnalyzer</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <LanguageStandard>stdcpp17</LanguageStandard>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <!--
+    IMPORTANT (read this before building):
+    Set these two environment variables, or edit the paths below directly,
+    to point at your local Npcap SDK install (https://npcap.com/#download
+    -> "Npcap SDK"):
+      NPCAP_SDK_INCLUDE = <npcap-sdk>\Include
+      NPCAP_SDK_LIB     = <npcap-sdk>\Lib\x64
+    You also need the Npcap runtime installed (with "WinPcap API-compatible
+    mode" checked during install) for the program to actually run.
+  -->
+  <PropertyGroup>
+    <IncludePath>$(ProjectDir)include;$(NPCAP_SDK_INCLUDE);$(IncludePath)</IncludePath>
+    <LibraryPath>$(NPCAP_SDK_LIB);$(LibraryPath)</LibraryPath>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>C:\npcapsdk\Include</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>wpcap.lib;Ws2_32.lib;Iphlpapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <SubSystem>Console</SubSystem>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Debug'">
+    <ClCompile>
+      <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <Optimization>Disabled</Optimization>
+      <LanguageStandard Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">stdcpp17</LanguageStandard>
+    </ClCompile>
+    <Link>
+      <AdditionalLibraryDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\npcapsdk\Lib\x64</AdditionalLibraryDirectories>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Release'">
+    <ClCompile>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <LanguageStandard Condition="'$(Configuration)|$(Platform)'=='Release|x64'">stdcpp17</LanguageStandard>
+    </ClCompile>
+    <Link>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <AdditionalLibraryDirectories Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\npcapsdk\Lib\x64</AdditionalLibraryDirectories>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="src\main.cpp" />
+    <ClCompile Include="src\PacketCapture.cpp" />
+    <ClCompile Include="src\PacketDecoder.cpp" />
+    <ClCompile Include="src\ProtocolParser.cpp" />
+    <ClCompile Include="src\ConsoleReporter.cpp" />
+    <ClCompile Include="src\CsvLogger.cpp" />
+    <ClCompile Include="src\AnomalyDetector.cpp" />
+    <ClCompile Include="src\TrafficStatistics.cpp" />
+    <ClCompile Include="src\CommandLineOptions.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="include\PacketCapture.h" />
+    <ClInclude Include="include\PacketDecoder.h" />
+    <ClInclude Include="include\PacketInfo.h" />
+    <ClInclude Include="include\ProtocolParser.h" />
+    <ClInclude Include="include\ConsoleReporter.h" />
+    <ClInclude Include="include\CsvLogger.h" />
+    <ClInclude Include="include\AnomalyDetector.h" />
+    <ClInclude Include="include\TrafficStatistics.h" />
+    <ClInclude Include="include\CommandLineOptions.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>
